@@ -1,9 +1,7 @@
 name: Build Swifty
 
+# Native Swift-Version: bewusst nur manuell, solange sie noch nicht auf einem Mac geprüft wurde.
 on:
-  push:
-    branches: [main, "claude/**"]
-    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +9,7 @@ permissions:
 
 jobs:
   macos:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -47,8 +45,3 @@ jobs:
           name: Swifty-dmg
           path: Swifty.dmg
 
-      - name: Release (bei Tag v*)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: Swifty.dmg
