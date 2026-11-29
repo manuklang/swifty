@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src file:; style-src 'self'">
+<title>Swifty</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside>
+  <header><button id="pick">Ordner wählen</button></header>
+  <ul id="list"></ul>
+</aside>
+<main>
+  <div id="counts"></div>
+  <div id="stage"><p id="empty">Wähle einen Ordner mit MP3-Dateien.</p></div>
+  <div id="player"><button id="play">▶︎</button><input id="seek" type="range" min="0" max="1000" value="0"></div>
+  <div id="buttons"></div>
+  <footer><button id="undo" disabled>Zurück (Strg/⌘Z)</button><button id="export" disabled>XML exportieren</button><span id="msg"></span></footer>
+</main>
+<audio id="audio"></audio>
+<script src="classification.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
