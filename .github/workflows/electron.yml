@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-latest
             cmd: npm run dist:mac
           - os: windows-latest
             cmd: npm run dist:win
