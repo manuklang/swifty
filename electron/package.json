@@ -53,10 +53,7 @@
     },
     "publish": null,
     "afterPack": "adhoc-sign.js",
-    "icon": "build/icon.png",
-    "dmg": {
-      "title": "Swifty"
-    }
+    "icon": "build/icon.png"
   },
   "repository": {
     "type": "git",

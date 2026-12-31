@@ -39,7 +39,17 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci || npm install
       - run: npm test
-      - run: ${{ matrix.cmd }}
+      - name: Spotlight aus (verhindert "Resource busy" beim DMG-Auswerfen)
+        if: runner.os == 'macOS'
+        run: sudo mdutil -a -i off || true
+      - name: Build
+        shell: bash
+        run: |
+          for try in 1 2 3; do
+            ${{ matrix.cmd }} && exit 0
+            echo "Versuch $try fehlgeschlagen"; rm -rf dist; sleep 15
+          done
+          exit 1
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - uses: actions/upload-artifact@v4
