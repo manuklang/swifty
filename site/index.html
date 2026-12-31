@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de" data-en-title="Swifty: sort MP3s by swiping, export for your DJ software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swifty: MP3s per Wischen sortieren, Playlist für die DJ-Software</title>
+<meta name="description" content="Swifty sortiert deine MP3s wie Tinder: nach rechts Peak, links Easy, oben Midfield, unten Thrash. Am Ende exportierst du Playlists als Rekordbox-XML. Für Mac, Windows und Linux.">
+<meta name="theme-color" content="#272645">
+<link rel="canonical" href="https://manuklang.github.io/swifty/">
+<meta property="og:title" content="Swifty: MP3s per Wischen sortieren">
+<meta property="og:description" content="Peak, Easy, Midfield oder Thrash: ein Wisch pro Titel. Danach Playlists als Rekordbox-XML für deine DJ-Software.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manuklang.github.io/swifty/">
+<meta property="og:image" content="https://manuklang.github.io/swifty/assets/screens/og-swifty.jpg">
+<link rel="icon" href="assets/icon-swifty.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt" data-en="Skip to content">Zum Inhalt</a>
+<main id="inhalt">
+  <section class="hero">
+    <div class="compass" aria-hidden="true"><span class="t">Midfield</span><span class="b">Thrash</span><span class="l">Easy</span><span class="r">Peak</span><i></i></div>
+    <div class="width top">
+      <div class="apps">
+        <a href="./" aria-current="page"><img src="assets/icon-swifty.png" width="28" height="28" alt="">Swifty</a>
+        <a href="https://manuklang.github.io/djbox/">DJBOX</a>
+      </div>
+      <nav aria-label="Seite">
+        <a href="#funktionen" data-en="Features">Funktionen</a>
+        <a href="#laden" data-en="Download">Laden</a>
+        <a href="#fragen" data-en="Questions">Fragen</a>
+        <a href="https://github.com/manuklang/swifty">GitHub</a>
+      </nav>
+      <button class="lang" type="button">English</button>
+    </div>
+    <div class="width">
+      <div class="hero-text">
+        <h1 data-en="Sort your tracks with one swipe">Sortiere deine Tracks mit einem Wisch</h1>
+        <p data-en="Swifty plays every MP3 in a folder and you swipe it into one of four piles: <span class=&quot;nb&quot;>Peak, Easy, Midfield or Thrash</span>. At the end you get playlists your DJ software can open.">Swifty spielt jede MP3 aus einem Ordner ab, und du wischst sie in einen von vier Stapeln: <span class="nb">Peak, Easy, Midfield oder Thrash</span>. Am Ende bekommst du Playlists, die deine DJ-Software öffnet.</p>
+        <div class="actions">
+          <a class="button" href="#laden" data-en="Download Swifty">Swifty laden</a>
+          <a href="https://github.com/manuklang/swifty" data-en="Source code on GitHub">Quellcode auf GitHub</a>
+        </div>
+        <p class="small" data-en="Free and open source. For macOS, Windows and Linux.">Kostenlos und quelloffen. Für macOS, Windows und Linux.</p>
+      </div>
+      <img class="window" src="assets/screens/swifty-sortiert.webp" width="1200" height="800" alt="Swifty mit Titelliste links, der aktuellen Karte in der Mitte und den vier Kategorien rundherum" data-en-alt="Swifty with the track list on the left, the current card in the middle and the four categories around it" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="sheet" id="funktionen" aria-labelledby="funktionen-titel">
+    <div class="width">
+      <div class="intro">
+        <h2 id="funktionen-titel" data-en="Fast enough to sort a whole crate">Schnell genug für eine ganze Kiste</h2>
+        <p data-en="You listen, you decide, the next track starts. No tags to type, no folders to move. Your files stay exactly where they are.">Du hörst rein, du entscheidest, der nächste Titel startet. Keine Tags tippen, keine Ordner verschieben. Deine Dateien bleiben genau dort, wo sie sind.</p>
+      </div>
+
+      <article class="side">
+        <div>
+          <h3 data-en="Four directions, four piles">Vier Richtungen, vier Stapel</h3>
+          <p data-en="Drag the card with the mouse or finger, or use the arrow keys. A coloured label shows where it will land before you let go.">Zieh die Karte mit Maus oder Finger oder nimm die Pfeiltasten. Ein farbiges Etikett zeigt dir, wohin sie fällt, bevor du loslässt.</p>
+          <ul class="cats">
+            <li class="r"><b>→</b>Peak <span data-en="the tracks for the highlight">die Tracks für den Höhepunkt</span></li>
+            <li class="l"><b>←</b>Easy <span data-en="warm-up and cool-down">zum Warmwerden und Ausklingen</span></li>
+            <li class="u"><b>↑</b>Midfield <span data-en="the steady middle">das solide Mittelfeld</span></li>
+            <li class="d"><b>↓</b>Thrash <span data-en="hard and fast">hart und schnell</span></li>
+          </ul>
+        </div>
+        <img class="window" src="assets/screens/swifty-wischen.webp" width="1200" height="800" alt="Die Karte wird nach rechts gezogen, das Etikett Peak erscheint" data-en-alt="The card is dragged to the right and the Peak label appears" loading="lazy">
+      </article>
+
+      <article class="side flip">
+        <div>
+          <h3 data-en="Straight into your DJ software">Direkt in die DJ-Software</h3>
+          <p data-en="Export one Rekordbox XML with all four playlists, or one M3U8 file per category. BPM and key from the tags go along.">Exportiere eine Rekordbox-XML mit allen vier Playlists oder je Kategorie eine M3U8-Datei. BPM und Tonart aus den Tags gehen mit.</p>
+        </div>
+        <img class="window" src="assets/screens/swifty-export.webp" width="1200" height="800" alt="Das Exportmenü mit Rekordbox-XML und M3U8-Playlists" data-en-alt="The export menu with Rekordbox XML and M3U8 playlists" loading="lazy">
+      </article>
+
+      <dl class="list">
+        <div><dt data-en="Resumes where you stopped">Macht dort weiter, wo du aufgehört hast</dt><dd data-en="Your sorting is saved per folder. Close the app, open the folder again, carry on.">Die Sortierung wird je Ordner gespeichert. App schließen, Ordner wieder öffnen, weitermachen.</dd></div>
+        <div><dt data-en="Preview from 35 %">Vorhören ab 35 %</dt><dd data-en="Tracks start in the middle, where the music is. <kbd>J</kbd> jumps to 25, 50 and 75 %.">Titel starten in der Mitte, wo die Musik spielt. Mit <kbd>J</kbd> springst du auf 25, 50 und 75 %.</dd></div>
+        <div><dt data-en="Undo, skip, re-sort">Zurück, überspringen, umsortieren</dt><dd data-en="<kbd>⌘Z</kbd> takes back the last swipe, <kbd>S</kbd> skips. Click any sorted track to move it.">Mit <kbd>⌘Z</kbd> nimmst du den letzten Wisch zurück, mit <kbd>S</kbd> überspringst du. Ein Klick auf einen sortierten Titel erlaubt dir, ihn umzusortieren.</dd></div>
+        <div><dt data-en="Filter and search">Filtern und suchen</dt><dd data-en="Show only open tracks or one category, or search by title and artist.">Zeige nur offene Titel oder eine Kategorie, oder suche nach Titel und Interpret.</dd></div>
+        <div><dt data-en="Drop a folder">Ordner einfach hineinziehen</dt><dd data-en="Drag a folder into the window. Sub-folders are included.">Zieh einen Ordner ins Fenster. Unterordner werden mitgelesen.</dd></div>
+        <div><dt data-en="Stays on your computer">Bleibt auf deinem Rechner</dt><dd data-en="Nothing is uploaded. Swifty only reads your MP3s and writes the playlists you export.">Nichts wird hochgeladen. Swifty liest nur deine MP3s und schreibt die Playlists, die du exportierst.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sheet" id="laden" style="margin-top: 24px" aria-labelledby="laden-titel">
+    <div class="width">
+      <div class="get">
+        <div>
+          <h2 id="laden-titel" data-en="Download Swifty">Swifty laden</h2>
+          <p data-en="Version 1.1.0. Free and open source. Pick your system:">Version 1.1.0. Kostenlos und quelloffen. Wähle dein System:</p>
+          <div class="downloads">
+            <a href="https://github.com/manuklang/swifty/releases/download/v1.1.0/Swifty-1.1.0-arm64.dmg">Mac (Apple-Chip)</a>
+            <a href="https://github.com/manuklang/swifty/releases/download/v1.1.0/Swifty-1.1.0.dmg">Mac (Intel)</a>
+            <a href="https://github.com/manuklang/swifty/releases/download/v1.1.0/Swifty.Setup.1.1.0.exe">Windows</a>
+            <a href="https://github.com/manuklang/swifty/releases/download/v1.1.0/Swifty-1.1.0.AppImage">Linux</a>
+            <a href="https://github.com/manuklang/swifty/releases/latest" data-en="All files">Alle Dateien</a>
+          </div>
+        </div>
+        <div>
+          <ol class="steps">
+            <li><div><h3 data-en="Open the DMG">DMG öffnen</h3><p data-en="Drag Swifty into the Applications folder.">Swifty in den Programme-Ordner ziehen.</p></div></li>
+            <li><div><h3 data-en="Allow it once">Einmal freigeben</h3><p data-en="The app is not notarised by Apple. Run this once in Terminal:">Die App ist nicht von Apple notarisiert. Gib einmal im Terminal ein:</p>
+              <div class="code"><code id="xattr">xattr -cr /Applications/Swifty.app</code><button type="button" data-copy="xattr">Kopieren</button></div></div></li>
+            <li><div><h3 data-en="Open a folder">Ordner öffnen</h3><p data-en="Choose a folder with MP3s or drop it into the window, and start swiping.">Wähle einen Ordner mit MP3s oder zieh ihn ins Fenster und wisch los.</p></div></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="questions" id="fragen">
+        <h2 data-en="Questions">Fragen</h2>
+        <details><summary data-en="Which DJ software can open the playlists?">Welche DJ-Software öffnet die Playlists?</summary><p data-en="The XML uses the Rekordbox format, which rekordbox, Mixxx, VirtualDJ, DJBOX and others import. The M3U8 files open in nearly every player and DJ program.">Die XML nutzt das Rekordbox-Format. rekordbox, Mixxx, VirtualDJ, DJBOX und andere lesen es ein. Die M3U8-Dateien öffnen fast alle Player und DJ-Programme.</p></details>
+        <details><summary data-en="Does Swifty change my files?">Verändert Swifty meine Dateien?</summary><p data-en="No. It never moves, renames or tags your MP3s. It only reads them.">Nein. Swifty verschiebt, benennt und taggt deine MP3s nie um. Es liest sie nur.</p></details>
+        <details><summary data-en="Can I sort other formats than MP3?">Geht auch etwas anderes als MP3?</summary><p data-en="Not yet. Swifty reads MP3 files only.">Noch nicht. Swifty liest bisher nur MP3-Dateien.</p></details>
+        <details><summary data-en="What is the Swift version in the repository?">Was ist die Swift-Version im Repository?</summary><p data-en="An early native version for iPhone and iPad. It has not been tested on a device yet, so the downloads here are the Electron app.">Eine frühe native Version für iPhone und iPad. Sie ist noch nicht auf einem Gerät getestet, deshalb sind die Downloads hier die Electron-App.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="width">
+    <ul>
+      <li><a href="https://github.com/manuklang/swifty">GitHub</a></li>
+      <li><a href="https://github.com/manuklang/swifty/blob/HEAD/CHANGELOG.md" data-en="Changelog">Änderungen</a></li>
+      <li><a href="https://github.com/manuklang/swifty/blob/HEAD/LICENSE" data-en="Licence (MIT)">Lizenz (MIT)</a></li>
+      <li><a href="https://manuklang.github.io/djbox/">DJBOX</a></li>
+    </ul>
+    <p data-en="Rubik is used under the SIL Open Font License.">Die Schrift Rubik steht unter der SIL Open Font License.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -2,23 +2,66 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src file:; style-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src file:; img-src 'self' data:; font-src 'self'; style-src 'self'">
 <title>Swifty</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<aside>
-  <header><button id="pick">Ordner wählen</button></header>
-  <ul id="list"></ul>
-</aside>
-<main>
-  <div id="counts"></div>
-  <div id="stage"><p id="empty">Wähle einen Ordner mit MP3-Dateien.</p></div>
-  <div id="player"><button id="play">▶︎</button><input id="seek" type="range" min="0" max="1000" value="0"></div>
-  <div id="buttons"></div>
-  <footer><button id="undo" disabled>Zurück (Strg/⌘Z)</button><button id="export" disabled>XML exportieren</button><span id="msg"></span></footer>
-</main>
-<audio id="audio"></audio>
+<header id="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SWIFTY</div>
+  <div id="folder-name" class="folder-name"></div>
+  <div class="top-actions">
+    <button id="pick" class="pill" type="button">Ordner öffnen</button>
+    <div class="menu-wrap">
+      <button id="export" class="pill prominent" type="button" aria-haspopup="true" aria-expanded="false" disabled>Exportieren</button>
+      <div id="export-menu" class="menu" role="menu" hidden>
+        <button type="button" role="menuitem" data-cmd="export-xml"><b>Rekordbox-XML</b><span>eine Datei, vier Playlists</span></button>
+        <button type="button" role="menuitem" data-cmd="export-m3u"><b>M3U8-Playlists</b><span>je Kategorie eine Datei</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="library" aria-label="Titel">
+    <div class="lib-head">
+      <input id="search" type="search" placeholder="Titel suchen" aria-label="Titel suchen" autocomplete="off" spellcheck="false">
+      <div id="filters" class="filters" role="tablist" aria-label="Filter"></div>
+    </div>
+    <ul id="list" class="list" role="listbox" aria-label="Titelliste"></ul>
+    <div id="list-foot" class="list-foot"></div>
+  </aside>
+
+  <main class="stage-wrap">
+    <section id="stage" class="stage" aria-label="Sortieren">
+      <div class="zone top" data-cat="Midfield"><span class="arrow">↑</span><b>Midfield</b><span class="n">0</span></div>
+      <div class="zone left" data-cat="Easy"><span class="arrow">←</span><b>Easy</b><span class="n">0</span></div>
+      <div class="zone right" data-cat="Peak"><span class="arrow">→</span><b>Peak</b><span class="n">0</span></div>
+      <div class="zone bottom" data-cat="Thrash"><span class="arrow">↓</span><b>Thrash</b><span class="n">0</span></div>
+      <div id="deck" class="deck"></div>
+    </section>
+
+    <section class="player" aria-label="Wiedergabe">
+      <button id="play" class="round" type="button" aria-label="Abspielen" disabled>▶</button>
+      <span id="t-cur" class="time">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position" disabled>
+      <span id="t-dur" class="time">0:00</span>
+      <button id="jump" class="pill small" type="button" title="Springt zu 25 %, 50 %, 75 % (J)" disabled>Sprung</button>
+      <input id="vol" class="vol" type="range" min="0" max="100" value="85" aria-label="Lautstärke">
+    </section>
+
+    <section class="actions" aria-label="Aktionen">
+      <button id="undo" class="pill" type="button" disabled>Zurück</button>
+      <button id="skip" class="pill" type="button" disabled>Überspringen</button>
+      <label class="check"><input id="preview" type="checkbox" checked><span>Vorhören ab 35 %</span></label>
+      <span id="msg" class="msg" role="status" aria-live="polite"></span>
+    </section>
+    <p class="keys" aria-hidden="true"><kbd>←</kbd> Easy <kbd>→</kbd> Peak <kbd>↑</kbd> Midfield <kbd>↓</kbd> Thrash <kbd>Leertaste</kbd> Play <kbd>S</kbd> Überspringen <kbd>J</kbd> Sprung <kbd>⌘Z</kbd> Zurück</p>
+  </main>
+</div>
+<div id="drop" class="drop" hidden><div>Ordner hier ablegen</div></div>
+<audio id="audio" preload="auto"></audio>
 <script src="classification.js"></script>
 <script src="renderer.js"></script>
 </body>
