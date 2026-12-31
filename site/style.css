@@ -56,14 +56,14 @@ a { color: inherit; text-underline-offset: 3px; }
 .hero .window { position: relative; z-index: 2; width: 100%; margin-bottom: clamp(56px, 8vw, 110px); }
 
 /* Die vier Richtungen, als Kompass hinter dem Titel */
-.compass { position: absolute; z-index: 1; top: 40px; right: max(-60px, calc(50vw - 700px)); width: min(520px, 48vw); aspect-ratio: 1; pointer-events: none; }
-.compass span { position: absolute; display: grid; place-items: center; padding: 10px 22px; border-radius: 99px; font-weight: 600; font-size: 20px; color: var(--night); }
+.compass { position: absolute; z-index: 1; top: 120px; right: max(24px, calc(50vw - 600px)); width: min(400px, 34vw); aspect-ratio: 1; pointer-events: none; }
+.compass span { position: absolute; display: grid; place-items: center; padding: 8px 20px; border-radius: 99px; font-weight: 600; font-size: 18px; color: var(--night); }
 .compass .t { top: 0; left: 50%; translate: -50% 0; background: var(--midfield); } .compass .b { bottom: 0; left: 50%; translate: -50% 0; background: var(--thrash); }
 .compass .l { left: 0; top: 50%; translate: 0 -50%; background: var(--easy); } .compass .r { right: 0; top: 50%; translate: 0 -50%; background: var(--peak); }
 .compass i { position: absolute; inset: 21%; border-radius: 34px; background: linear-gradient(135deg, var(--accent), var(--night)); box-shadow: 0 30px 80px rgb(6 6 30 / .6); rotate: -10deg; animation: sway 6s ease-in-out infinite; }
 .compass i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, transparent 45%, rgb(194 46 135 / .55)); }
 @keyframes sway { 50% { rotate: 6deg; translate: 14px -8px; } }
-@media (max-width: 860px) { .compass { top: 96px; right: -120px; width: 320px; opacity: .55; } }
+@media (max-width: 1000px) { .compass { display: none; } }
 
 /* Helle Karte wie die Bibliothek in den Programmen */
 .sheet { background: var(--card); color: var(--ink); border-radius: clamp(28px, 4vw, 56px); padding-block: clamp(64px, 9vw, 128px); }
