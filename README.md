@@ -1,4 +1,4 @@
-<p align="center"><img src="electron/build/icon.png" width="128" alt="Swifty-Symbol: eine Karte mit Schallplatte, umgeben von vier farbigen Richtungsmarken"></p>
+<p align="center"><img src="electron/build/icon.png" width="128" alt="Swifty-Symbol: weißer Origami-Vogel auf einer Schallplatte"></p>
 
 # Swifty
 

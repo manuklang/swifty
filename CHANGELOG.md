@@ -13,7 +13,7 @@
 - Export als Rekordbox-XML (jetzt mit BPM und Tonart) oder als M3U8-Datei je Kategorie.
 - „Sortierung zurücksetzen“ im Menü Ablage. Rückgängig geht über die Taste oder das Menü Bearbeiten.
 - macOS: Titelleiste im Fenster, DMG für Intel und Apple-Chip, App mit Ad-hoc-Signatur.
-- Neues App-Symbol in zwei Varianten: mit Rand für macOS, randlos für Windows und Linux. Dazu Webseite und Dokumentation.
+- Neues App-Symbol mit dem Origami-Vogel der Familie, in zwei Varianten: mit Rand für macOS, randlos für Windows und Linux. Dazu Webseite und Dokumentation.
 
 ## 1.0.1
 
