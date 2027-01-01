@@ -81,8 +81,10 @@ struct ContentView: View {
         NavigationSplitView {
             TrackListView()
                 .navigationTitle(session.folderName ?? "Swifty")
+                #if os(iOS)
                 .toolbarBackground(Theme.card, for: .navigationBar)
                 .toolbarColorScheme(.light, for: .navigationBar)
+                #endif
                 #if os(macOS)
                 .navigationSplitViewColumnWidth(min: 280, ideal: 340)
                 #endif
