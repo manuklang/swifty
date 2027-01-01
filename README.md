@@ -61,11 +61,30 @@ npm run dist:mac   # oder dist:win, dist:linux
 Der Workflow [`electron.yml`](.github/workflows/electron.yml) baut für alle drei Systeme. Mit „Run workflow“,
 `release` an und einem Tag erscheint ein neues Release.
 
-## Native Version (Entwurf)
+## iPhone und iPad
 
-Im Ordner `App/` liegt eine SwiftUI-Version für iPhone, iPad und Mac, erzeugt mit XcodeGen (`project.yml`) auf Basis
-des Swift-Pakets `SwiftyCore`. Sie ist noch nicht auf einem Gerät getestet und nicht Teil der Downloads. Der
-Workflow [`build.yml`](.github/workflows/build.yml) lässt sich von Hand starten, um sie zu bauen.
+Im Ordner `App/` liegt die native SwiftUI-App für iPhone, iPad und Mac, erzeugt mit XcodeGen (`project.yml`) auf Basis
+des Swift-Pakets `SwiftyCore`. Sie bietet dieselben Funktionen wie die Desktop-Version (Wischen, Filter, Suche,
+Vorhören, Sortierstand je Ordner, Export) und vier Wege, MP3s hineinzubekommen:
+
+1. **Swifty-Ordner in der Dateien-App:** Unter „Auf meinem iPhone“ (oder „iPad“) erscheint der Ordner „Swifty“. Dort
+   legst du MP3s per Dateien-App, AirDrop oder Kabel vom Computer ab.
+2. **Ordner wählen:** Jeder Ordner der Dateien-App geht, auch aus iCloud Drive, von USB-Sticks oder aus dem Netzwerk.
+   Swifty merkt sich den zuletzt geöffneten Ordner.
+3. **MP3-Dateien hinzufügen:** einzelne Dateien auswählen, Swifty kopiert sie in den Swifty-Ordner.
+4. **Ordner ins Fenster ziehen** (iPad mit Split View und Mac).
+
+Die MP3s liegen auf dem Gerät, die DJ-Software aber auf dem Computer. Beim Export gibst du deshalb den Ordnerpfad am
+Computer an (zum Beispiel `/Users/du/Music/Techno`). Swifty schreibt dann diese Pfade in die XML und die M3U8-Dateien.
+
+Der Workflow [`build.yml`](.github/workflows/build.yml) führt die Logik-Tests aus, baut die App für iPhone-Simulator,
+Gerät und Mac und legt eine **unsignierte IPA** als Artifact ab. Der Workflow
+[`ios-screens.yml`](.github/workflows/ios-screens.yml) startet die App im Simulator auf iPhone und iPad.
+
+**Stand:** Die App kompiliert, die Logik-Tests laufen, und sie startet im Simulator auf iPhone und iPad. Auf einem
+echten Gerät ist sie noch nicht getestet. Die IPA ist nicht signiert. Zum Installieren brauchst du entweder Xcode mit
+deiner Apple-ID (`xcodegen generate`, dann auf dem Gerät starten) oder ein Sideloading-Werkzeug. Für TestFlight und den
+App Store ist ein Apple-Developer-Konto nötig.
 
 ## Lizenz
 

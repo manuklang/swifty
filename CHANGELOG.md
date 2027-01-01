@@ -1,5 +1,12 @@
 # Änderungen
 
+## Unveröffentlicht
+
+- Neue App für iPhone und iPad (SwiftUI): Swifty-Ordner in der Dateien-App, beliebige Ordner wählen, einzelne MP3s
+  hinzufügen, Sortierstand je Ordner, Export mit Pfad-Umschreibung für den Computer.
+- Rekordbox-XML enthält jetzt BPM und Tonart, dazu M3U8-Export je Kategorie in der nativen App.
+- CI baut die native App für Simulator, Gerät (unsignierte IPA) und Mac und testet sie im Simulator.
+
 ## 1.1.0
 
 - Neues Aussehen im Stil von DJBOX und Auto-Tagger: Indigo-Oberfläche mit Magenta, Schrift Rubik, runde Knöpfe,
