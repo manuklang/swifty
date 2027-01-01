@@ -82,3 +82,65 @@ final class SwiftyCoreTests: XCTestCase {
         XCTAssertEqual(names, ["a.mp3", "B.MP3", "d.mp3"])
     }
 }
+
+final class SwiftyCoreExtraTests: XCTestCase {
+    private func sample() -> (URL, [Track], Classification) {
+        let folder = URL(fileURLWithPath: "/var/mobile/Swifty")
+        let tracks = [
+            Track(path: "/var/mobile/Swifty/a.mp3", title: "A", artist: "X", duration: 61.2, bpm: 126, key: "8A"),
+            Track(path: "/var/mobile/Swifty/sub/b.mp3"),
+            Track(path: "/var/mobile/Swifty/c.mp3")
+        ]
+        var c = Classification()
+        c.assign(tracks[1], to: .easy)
+        c.assign(tracks[0], to: .peak)
+        return (folder, tracks, c)
+    }
+
+    func testSnapshotRoundTripUsesRelativePathsAndSurvivesMovedFolder() throws {
+        let (folder, tracks, c) = sample()
+        let snap = SessionSnapshot.make(folder: folder, tracks: tracks, classification: c)
+        XCTAssertEqual(snap.entries.map { $0.path }, ["sub/b.mp3", "a.mp3"])
+        let data = try JSONEncoder().encode(snap)
+        let back = try JSONDecoder().decode(SessionSnapshot.self, from: data)
+
+        let moved = URL(fileURLWithPath: "/var/mobile/Containers/Other")
+        let movedTracks = tracks.map { Track(path: $0.path.replacingOccurrences(of: "/var/mobile/Swifty", with: moved.path)) }
+        let restored = back.restore(tracks: movedTracks, folder: moved)
+        XCTAssertEqual(restored.total, 2)
+        XCTAssertEqual(restored.category(of: movedTracks[0]), .peak)
+        XCTAssertEqual(restored.category(of: movedTracks[1]), .easy)
+        XCTAssertNil(restored.category(of: movedTracks[2]))
+    }
+
+    func testSnapshotIgnoresFilesThatDisappeared() {
+        let (folder, tracks, c) = sample()
+        let snap = SessionSnapshot.make(folder: folder, tracks: tracks, classification: c)
+        let restored = snap.restore(tracks: [tracks[0]], folder: folder)
+        XCTAssertEqual(restored.total, 1)
+    }
+
+    func testExportPathMapperRewritesRoot() {
+        let (folder, tracks, _) = sample()
+        XCTAssertEqual(ExportPaths.mapper(folder: folder, root: "/Users/me/Music/Techno/")(tracks[1]), "/Users/me/Music/Techno/sub/b.mp3")
+        XCTAssertEqual(ExportPaths.mapper(folder: folder, root: "C:\\Musik\\Techno")(tracks[0]), "C:/Musik/Techno/a.mp3")
+        XCTAssertEqual(ExportPaths.mapper(folder: folder, root: "  ")(tracks[0]), tracks[0].path)
+    }
+
+    func testXMLContainsBpmKeyAndMappedLocation() {
+        let (folder, tracks, c) = sample()
+        let xml = RekordboxXML.export(tracks: tracks, classification: c,
+                                      pathMapper: ExportPaths.mapper(folder: folder, root: "/Users/me/Music"))
+        XCTAssertTrue(xml.contains("AverageBpm=\"126.00\" Tonality=\"8A\""))
+        XCTAssertTrue(xml.contains("Location=\"file://localhost/Users/me/Music/a.mp3\""))
+        XCTAssertTrue(xml.contains("Location=\"file://localhost/Users/me/Music/sub/b.mp3\""))
+    }
+
+    func testM3U8PerCategory() {
+        let (folder, tracks, c) = sample()
+        let text = PlaylistM3U8.make(tracks: tracks, classification: c, category: .peak,
+                                     pathMapper: ExportPaths.mapper(folder: folder, root: "/m"))
+        XCTAssertEqual(text, "#EXTM3U\n#EXTINF:61,X - A\n/m/a.mp3\n")
+        XCTAssertEqual(PlaylistM3U8.make(tracks: tracks, classification: c, category: .thrash), "#EXTM3U\n")
+    }
+}

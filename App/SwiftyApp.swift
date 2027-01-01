@@ -8,6 +8,7 @@ struct SwiftyApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(session)
+                .preferredColorScheme(.dark)
             #if os(macOS)
                 .frame(minWidth: 820, minHeight: 560)
             #endif

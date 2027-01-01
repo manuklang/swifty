@@ -1,19 +1,31 @@
-name: Build Swifty
+name: Build Swifty (iOS, iPadOS, macOS nativ)
 
-# Native Swift-Version: bewusst nur manuell, solange sie noch nicht auf einem Mac geprüft wurde.
+# Läuft bei Änderungen an der nativen App und lässt sich von Hand starten.
+# Mit "release" wird die unsignierte IPA an ein bestehendes Release gehängt.
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: "IPA an ein Release hängen"
+        type: boolean
+        default: false
+      tag:
+        description: "Release-Tag (muss existieren)"
+        default: v1.1.0
+  push:
+    branches: ['claude/**']
+    paths: ['App/**', 'Sources/**', 'Tests/**', 'Package.swift', 'project.yml', '.github/workflows/build.yml']
 
 permissions:
   contents: write
 
 jobs:
-  macos:
+  native:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Logik-Tests
+      - name: Logik-Tests (SwiftyCore)
         run: swift test
 
       - name: Xcode-Projekt erzeugen
@@ -21,27 +33,41 @@ jobs:
           brew install xcodegen
           xcodegen generate
 
-      - name: iOS-Build (Kompilier-Check, Simulator)
+      - name: iPhone-Simulator bauen
         run: |
+          set -o pipefail
           xcodebuild -project Swifty.xcodeproj -scheme Swifty \
             -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build
+            CODE_SIGNING_ALLOWED=NO build | tail -n 60
+
+      - name: Unsignierte IPA für iPhone und iPad bauen
+        run: |
+          set -o pipefail
+          xcodebuild -project Swifty.xcodeproj -scheme Swifty \
+            -destination 'generic/platform=iOS' -configuration Release \
+            -derivedDataPath build-ios \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -n 60
+          mkdir -p Payload
+          cp -R build-ios/Build/Products/Release-iphoneos/Swifty.app Payload/
+          zip -qry Swifty-iOS-unsigned.ipa Payload
+          ls -la Swifty-iOS-unsigned.ipa
 
       - name: macOS-App bauen
         run: |
+          set -o pipefail
           xcodebuild -project Swifty.xcodeproj -scheme Swifty \
             -destination 'generic/platform=macOS' \
             -configuration Release -derivedDataPath build \
-            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO build
-
-      - name: DMG erstellen
-        run: |
-          mkdir dmg && cp -R build/Build/Products/Release/Swifty.app dmg/
-          ln -s /Applications dmg/Applications
-          hdiutil create -volname Swifty -srcfolder dmg -ov -format UDZO Swifty.dmg
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO build | tail -n 60
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Swifty-dmg
-          path: Swifty.dmg
+          name: Swifty-iOS-unsigned-ipa
+          path: Swifty-iOS-unsigned.ipa
 
+      - name: An Release hängen
+        if: github.event_name == 'workflow_dispatch' && inputs.release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          files: Swifty-iOS-unsigned.ipa

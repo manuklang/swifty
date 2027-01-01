@@ -6,7 +6,8 @@ public enum RekordboxXML {
     public static func export(
         tracks: [Track],
         classification: Classification,
-        playlistPrefix: String = ""
+        playlistPrefix: String = "",
+        pathMapper: (Track) -> String = { $0.path }
     ) -> String {
         // Nur klassifizierte Titel kommen in die Collection; jede Datei genau einmal.
         var ids: [String: Int] = [:]
@@ -20,13 +21,15 @@ public enum RekordboxXML {
 
         var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
         xml += "<DJ_PLAYLISTS Version=\"1.0.0\">\n"
-        xml += "  <PRODUCT Name=\"Swifty\" Version=\"1.0\" Company=\"Swifty\"/>\n"
+        xml += "  <PRODUCT Name=\"Swifty\" Version=\"1.1\" Company=\"Swifty\"/>\n"
         xml += "  <COLLECTION Entries=\"\(collection.count)\">\n"
         for track in collection {
             let id = ids[track.id]!
             xml += "    <TRACK TrackID=\"\(id)\" Name=\"\(escape(track.title))\" Artist=\"\(escape(track.artist))\""
+            if track.bpm > 0 { xml += " AverageBpm=\"\(String(format: "%.2f", track.bpm))\"" }
+            if !track.key.isEmpty { xml += " Tonality=\"\(escape(track.key))\"" }
             xml += " Kind=\"MP3 File\" TotalTime=\"\(Int(track.duration.rounded()))\""
-            xml += " Location=\"\(escape(location(for: track.path)))\"/>\n"
+            xml += " Location=\"\(escape(location(for: pathMapper(track))))\"/>\n"
         }
         xml += "  </COLLECTION>\n"
         xml += "  <PLAYLISTS>\n"
