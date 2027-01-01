@@ -161,8 +161,8 @@ struct DeckView: View {
             Button("Überspringen") { session.skip() }
                 .buttonStyle(PillButtonStyle())
                 .disabled(session.current == nil)
-            Spacer()
-            Toggle("Vorhören ab 35 %", isOn: $session.previewFromMiddle)
+            Spacer(minLength: 4)
+            Toggle("Ab 35 %", isOn: $session.previewFromMiddle)
                 .toggleStyle(.switch)
                 .font(.system(size: 13, design: .rounded))
                 .foregroundStyle(.white.opacity(0.78))

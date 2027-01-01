@@ -16,7 +16,7 @@ struct ContentView: View {
         Group {
             if sizeClass == .compact { compactLayout } else { regularLayout }
         }
-        .tint(Theme.accent)
+        .tint(.white)
         .fileImporter(
             isPresented: Binding(get: { importMode != nil }, set: { if !$0 { importMode = nil } }),
             allowedContentTypes: importMode == .files ? [UTType.mp3] : [UTType.folder],
@@ -81,6 +81,8 @@ struct ContentView: View {
         NavigationSplitView {
             TrackListView()
                 .navigationTitle(session.folderName ?? "Swifty")
+                .toolbarBackground(Theme.card, for: .navigationBar)
+                .toolbarColorScheme(.light, for: .navigationBar)
                 #if os(macOS)
                 .navigationSplitViewColumnWidth(min: 280, ideal: 340)
                 #endif

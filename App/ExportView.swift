@@ -60,6 +60,7 @@ struct ExportView: View {
                 }
             }
         }
+        .tint(Theme.accent)
         #if os(macOS)
         .frame(minWidth: 460, minHeight: 440)
         #endif
